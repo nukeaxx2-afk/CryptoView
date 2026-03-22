@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NAX Crypto App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0d0d0d;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      padding: 20px;
+      background: #111;
+      margin: 0;
+      color: #00ffcc;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .coin {
+      background: #1a1a1a;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 10px #00ffcc33;
+    }
+
+    .price {
+      font-size: 22px;
+      margin-top: 10px;
+      color: #00ffcc;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #00ffcc;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #00ccaa;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 NAX Crypto Tracker</h1>
+
+<div class="container" id="app">
+  Loading...
+</div>
+
+<button onclick="loadCrypto()">Refresh</button>
+
+<script>
+async function loadCrypto() {
+  const url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tron&vs_currencies=usd";
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const app = document.getElementById("app");
+
+  app.innerHTML = `
+    ${createCoin("Bitcoin", "BTC", data.bitcoin.usd)}
+    ${createCoin("Ethereum", "ETH", data.ethereum.usd)}
+    ${createCoin("Solana", "SOL", data.solana.usd)}
+    ${createCoin("Tron", "TRX", data.tron.usd)}
+  `;
+}
+
+function createCoin(name, symbol, price) {
+  return `
+    <div class="coin">
+      <h2>${name} (${symbol})</h2>
+      <div class="price">$${price}</div>
+    </div>
+  `;
+}
+
+loadCrypto();
+
+// Auto refresh every 30 sec
+setInterval(loadCrypto, 30000);
+</script>
+
+</body>
+</html>
